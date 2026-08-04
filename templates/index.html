@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyBot AI Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">✦</div>
+        <div>
+          <h2>PyBot AI</h2>
+          <p>Smart Assistant</p>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+
+      <div class="sidebar-section">
+        <p class="section-title">Quick Prompts</p>
+        <button class="prompt-btn" onclick="quickMessage('hello')">Hello</button>
+        <button class="prompt-btn" onclick="quickMessage('help')">Help</button>
+        <button class="prompt-btn" onclick="quickMessage('tell me a joke')">Tell me a joke</button>
+        <button class="prompt-btn" onclick="quickMessage('what is python')">What is Python?</button>
+        <button class="prompt-btn" onclick="quickMessage('what time is it')">Current time</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <span class="status-dot"></span>
+          Online Assistant
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <h1>AI Assistant Chat</h1>
+          <p>Ask anything. Get instant responses.</p>
+        </div>
+        <div class="topbar-badge">Live</div>
+      </header>
+
+      <section id="chat-box" class="chat-box">
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="welcome-icon">🤖</div>
+          <h2>Hello, I’m PyBot</h2>
+          <p>Your AI-style chatbot assistant built.</p>
+
+          <div class="welcome-grid">
+            <button onclick="quickMessage('hello')">Say Hello</button>
+            <button onclick="quickMessage('what can you do')">What can you do?</button>
+            <button onclick="quickMessage('tell me a joke')">Tell me a joke</button>
+            <button onclick="quickMessage('what is html')">What is HTML?</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="input-panel">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Message PyBot AI..."
+            autocomplete="off"
+          />
+          <button id="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+        <p class="input-note">PyBot can answer simple predefined questions.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
